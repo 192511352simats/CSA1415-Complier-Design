@@ -1,0 +1,17 @@
+%{
+#include<stdio.h>
+%}
+%option noyywrap
+%%
+"END" {return 0;}
+"++"|"--"|"+"|"-"|"*"|"/"|"%" {printf("Arithmetic: %s\n",yytext);}
+">="|"<="|"=="|"!="|">"|"<" {printf("Relational: %s\n",yytext);}
+[ \t\n]+ ;
+. ;
+%%
+int main()
+{
+    printf("Enter C program:\n");
+    yylex();
+    return 0;
+}
