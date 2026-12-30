@@ -1,0 +1,18 @@
+%{
+#include<stdio.h>
+int count=0;
+%}
+%option noyywrap
+%%
+"END" {return 0;}
+[+\-*/%] {count++;}
+[ \t\n]+ ;
+. ;
+%%
+int main()
+{
+    printf("Enter C program:\n");
+    yylex();
+    printf("Total Arithmetic Operators = %d\n",count);
+    return 0;
+}
