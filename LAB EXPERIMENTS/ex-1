@@ -1,0 +1,23 @@
+%{
+#include<stdio.h>
+int count=0;
+%}
+
+%option noyywrap
+
+%%
+"END" {return 0;}
+"int"|"return"|"float"|"char"|"void"|"if"|"else" ;
+[a-zA-Z_][a-zA-Z0-9_]* {count++;}
+[0-9]+ ;
+[ \t\n]+ ;
+. ;
+%%
+
+int main()
+{
+    printf("Enter C program:\n");
+    yylex();
+    printf("Total Identifiers = %d\n",count);
+    return 0;
+}
